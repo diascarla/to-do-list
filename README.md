@@ -7,6 +7,14 @@ Uma aplicação de lista de tarefas (To-Do List) moderna e responsiva, construí
 Abaixo, uma breve demonstração do layout e das funcionalidades da aplicação.
 
 ![Demonstração da Aplicação](public/images/animação.gif)
+<!--
+INSTRUÇÕES:
+1. Grave um vídeo ou GIF da sua aplicação em funcionamento.
+2. Faça o upload do arquivo para a raiz do seu projeto ou para um serviço de hospedagem de imagens/vídeos.
+3. Substitua o 'placeholder-video.gif' abaixo pelo caminho para o seu arquivo.
+-->
+
+![Demonstração da Aplicação](public/images/animacao.gif)
 
 ---
 

@@ -55,12 +55,18 @@ export const useTodo = () => {
     const clearCompleted = () => {
         setTodoList((prev) => prev.filter((todo) => !todo.completed));
     }
+
+    function removeTodo(id: number) {
+        setTodoList(prev => prev.filter(todo => todo.id !== id))
+    }
+
     return {
         addTodo,
         toggleTodoCompleted,
         filteredTodo,
         clearCompleted,
         setFilter,
-        filter
+        filter,
+        removeTodo
     }
 }

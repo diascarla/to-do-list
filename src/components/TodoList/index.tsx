@@ -3,6 +3,7 @@ import { themeConfig } from "../../contexts/theme";
 import { ThemeContext } from "../../contexts/ThemeContext";
 import type { Todo } from "../../hooks/useTodo";
 import IconCheck from "/images/icon-check.svg";
+import IconCross from "/images/icon-cross.svg";
 
 interface TodoListProps {
   todoList: Todo[];
@@ -10,6 +11,7 @@ interface TodoListProps {
   setFilter: (filter: "all" | "active" | "completed") => void;
   filter: "all" | "active" | "completed";
   clearCompleted: () => void;
+  removeTodo: (id: number) => void;
 }
 
 const TodoList = ({
@@ -17,20 +19,19 @@ const TodoList = ({
   toggleTodoCompleted,
   setFilter,
   filter,
-  clearCompleted
+  clearCompleted,
+  removeTodo,
 }: TodoListProps) => {
   const { theme } = useContext(ThemeContext);
 
   return (
     <>
-      <div
-        className={`${themeConfig[theme].todo.backgroundColor} rounded-md`}
-      >
+      <div className={`${themeConfig[theme].todo.backgroundColor} rounded-md`}>
         <ul>
           {todoList.map((todo) => (
             <li
               key={todo.id}
-              className={`p-6 border-b ${themeConfig[theme].todo.borderColor}`}
+              className={`p-6 border-b ${themeConfig[theme].todo.borderColor} flex justify-between`}
             >
               <div className="flex items-center gap-4">
                 <span className="w-6 h-6 rounded-full hover:bg-[linear-gradient(to_right,hsl(192,100%,67%),hsl(280,87%,65%))] hover:p-1 flex justify-center items-center">
@@ -49,7 +50,7 @@ const TodoList = ({
                     {todo.completed && (
                       <img
                         src={IconCheck}
-                        alt="ícone de marcafdo"
+                        alt="ícone de marcado"
                         className="h-2 w-2 m-auto"
                       />
                     )}
@@ -64,6 +65,17 @@ const TodoList = ({
                   {todo.text}
                 </p>
               </div>
+
+              <button
+                onClick={() => removeTodo(todo.id)}
+                className={`cursor-pointer ${themeConfig[theme].todo.backgroundColor} `}
+              >
+                <img
+                  src={IconCross}
+                  alt="ícone para excluir item"
+                  className="h-4 w-4 m-auto"
+                />
+              </button>
             </li>
           ))}
         </ul>
